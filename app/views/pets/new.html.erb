@@ -1,0 +1,10 @@
+<div class="container">
+  <h1>Add a Found Pet</h1>
+  <%= simple_form_for @pet do |f| %>
+    <%= f.input :name %>
+    <%= f.input :location %>
+    <%= f.input :species, collection: Pet::SPECIES, include_blank: false %>
+    <%= f.input :found_on, html5: true %>
+    <%= f.submit "Add", class: 'btn btn-success mt-3' %>
+  <% end %>
+</div>

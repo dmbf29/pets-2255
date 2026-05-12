@@ -1,14 +1,15 @@
 Rails.application.routes.draw do
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+  # http_verb '/path', to: "controller#action", as: :prefix
+  # I can see all found pets
+  root to: "pets#index"
+  get "/pets", to: "pets#index", as: :pets
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
-  get "up" => "rails/health#show", as: :rails_health_check
+  # add a found pet
+  # need a route for our form
+  get "/pets/new", to: "pets#new", as: :new_pet
+  # we need a place to create the pet with the form data
+  post "/pets", to: "pets#create" # it already has a prefix pets_path method: post
 
-  # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
-  # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-  # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
-
-  # Defines the root path route ("/")
-  # root "posts#index"
+  # As a user I can see details about one found pet (when and where it was found)
+  get "/pets/:id", to: "pets#show", as: :pet
 end
